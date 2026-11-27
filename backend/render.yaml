@@ -1,0 +1,31 @@
+# ==============================================================================
+# Render Blueprint Specification (render.yaml)
+# ==============================================================================
+# Render uses this file to configure the backend web service automatically.
+# Teaching note: We never put actual passwords or secrets in this file.
+# Secrets are managed safely via the Render dashboard environment variables.
+# ==============================================================================
+
+services:
+  - type: web
+    name: student-management-backend
+    runtime: python
+    region: oregon # or ohio, frankfurt, singapore depending on your preference
+    plan: free # Can be upgraded to starter/standard in production
+    rootDir: backend
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    healthCheckPath: /api/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true # Render automatically generates a cryptographically secure key
+      - key: DATABASE_URL
+        sync: false # Set manually in Render Dashboard using your Supabase connection URI
+      - key: ALLOWED_HOSTS
+        sync: false # Set in dashboard, e.g., student-management-backend.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false # Set in dashboard, e.g., https://your-site.netlify.app

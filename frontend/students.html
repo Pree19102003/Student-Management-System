@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Directory - Student Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🎓</div>
+        <div>
+          <div class="sidebar-title">Student Portal</div>
+          <div class="sidebar-subtitle">Teaching Demo Project</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link">
+          <span>📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="students.html" class="nav-link active">
+          <span>👥</span>
+          <span>Students</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Backend Status</div>
+        <div class="connection-pill offline" id="connectionStatus">
+          <span class="connection-dot"></span>
+          <span id="connectionText">Checking...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1 class="page-title">Student Directory</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="openAddModalBtn">+ Add New Student</button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        <!-- Search and Filter Toolbar -->
+        <div class="action-toolbar">
+          <div class="search-filter-group">
+            <div class="search-input-wrapper">
+              <input
+                type="text"
+                id="searchInput"
+                class="form-control"
+                placeholder="🔍 Search by name, student ID, or email..."
+              >
+            </div>
+            <select id="departmentFilter" class="form-control" style="max-width: 200px;">
+              <option value="">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Business Administration">Business Administration</option>
+            </select>
+          </div>
+          <div>
+            <span class="badge badge-gray" id="studentCountBadge">Loading...</span>
+          </div>
+        </div>
+
+        <!-- Students Data Table -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                  <th>Email</th>
+                  <th>Phone Number</th>
+                  <th style="width: 220px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <!-- Dynamically populated via students.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="studentModalTitle">Add New Student</h3>
+        <button class="modal-close-btn" onclick="closeModal('studentModal')">&times;</button>
+      </div>
+      <form id="studentForm">
+        <div class="modal-body">
+          <input type="hidden" id="studentDbId">
+
+          <!-- Student ID -->
+          <div class="form-group" id="student_idGroup">
+            <label class="form-label" for="studentIdInput">Student ID *</label>
+            <input
+              type="text"
+              id="studentIdInput"
+              class="form-control"
+              placeholder="e.g. STU-2024-001"
+              required
+            >
+            <div class="form-text-error" id="student_idError"></div>
+          </div>
+
+          <!-- Full Name -->
+          <div class="form-group" id="full_nameGroup">
+            <label class="form-label" for="fullNameInput">Full Name *</label>
+            <input
+              type="text"
+              id="fullNameInput"
+              class="form-control"
+              placeholder="e.g. Alice Johnson"
+              required
+            >
+            <div class="form-text-error" id="full_nameError"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group" id="emailGroup">
+            <label class="form-label" for="emailInput">Email Address *</label>
+            <input
+              type="email"
+              id="emailInput"
+              class="form-control"
+              placeholder="e.g. alice@university.edu"
+              required
+            >
+            <div class="form-text-error" id="emailError"></div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group" id="phone_numberGroup">
+            <label class="form-label" for="phoneInput">Phone Number</label>
+            <input
+              type="text"
+              id="phoneInput"
+              class="form-control"
+              placeholder="e.g. +1-555-0199 (optional)"
+            >
+            <div class="form-text-error" id="phone_numberError"></div>
+          </div>
+
+          <!-- Department -->
+          <div class="form-group" id="departmentGroup">
+            <label class="form-label" for="deptSelect">Department *</label>
+            <select id="deptSelect" class="form-control" required>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Business Administration">Business Administration</option>
+            </select>
+            <div class="form-text-error" id="departmentError"></div>
+          </div>
+
+          <!-- Year of Study -->
+          <div class="form-group" id="year_of_studyGroup">
+            <label class="form-label" for="yearSelect">Year of Study *</label>
+            <select id="yearSelect" class="form-control" required>
+              <option value="1">Year 1 (Freshman)</option>
+              <option value="2">Year 2 (Sophomore)</option>
+              <option value="3">Year 3 (Junior)</option>
+              <option value="4">Year 4 (Senior)</option>
+            </select>
+            <div class="form-text-error" id="year_of_studyError"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('studentModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveStudentBtn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Student Details Modal -->
+  <div class="modal-overlay" id="detailsModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Student Profile Details</h3>
+        <button class="modal-close-btn" onclick="closeModal('detailsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Student ID</div>
+            <div id="detailStudentId" style="font-size: 1.1rem; font-weight: 700;"></div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Full Name</div>
+            <div id="detailFullName" style="font-size: 1.05rem;"></div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Email Address</div>
+            <div id="detailEmail"></div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Phone Number</div>
+            <div id="detailPhone"></div>
+          </div>
+          <div style="display: flex; gap: 24px;">
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Department</div>
+              <div id="detailDepartment" class="badge badge-blue" style="margin-top: 4px;"></div>
+            </div>
+            <div>
+              <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Year Level</div>
+              <div id="detailYear" style="margin-top: 4px; font-weight: 600;"></div>
+            </div>
+          </div>
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 8px 0;">
+          <div style="display: flex; gap: 24px; font-size: 0.8rem; color: var(--text-muted);">
+            <div>Registered: <span id="detailCreatedAt"></span></div>
+            <div>Updated: <span id="detailUpdatedAt"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('detailsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--danger);">Delete Student</h3>
+        <button class="modal-close-btn" onclick="closeModal('deleteModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to permanently delete <strong id="deleteStudentName">this student</strong>?</p>
+        <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">This action removes the record from the database and cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('deleteModal')">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Yes, Delete Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/students.js"></script>
+</body>
+</html>

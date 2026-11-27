@@ -1,0 +1,20 @@
+# ==============================================================================
+# Netlify Deployment Configuration (netlify.toml)
+# ==============================================================================
+# When deploying to Netlify:
+# 1. Base directory: frontend
+# 2. Publish directory: . (or leave empty if Base directory is set to frontend)
+# 3. Build command: None required (pure static HTML/CSS/Vanilla JS)
+# ==============================================================================
+
+[build]
+  publish = "."
+
+# Security headers for web delivery
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

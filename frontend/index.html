@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Student Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🎓</div>
+        <div>
+          <div class="sidebar-title">Student Portal</div>
+          <div class="sidebar-subtitle">Teaching Demo Project</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link active">
+          <span>📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="students.html" class="nav-link">
+          <span>👥</span>
+          <span>Students</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Backend Status</div>
+        <div class="connection-pill offline" id="connectionStatus">
+          <span class="connection-dot"></span>
+          <span id="connectionText">Checking...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <h1 class="page-title">Institutional Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <a href="students.html" class="btn btn-primary btn-sm">+ Manage Students</a>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-title">Total Enrolled</span>
+            <span class="metric-value" id="totalStudentsCount">—</span>
+            <span class="metric-subtext">Active student records</span>
+          </div>
+
+          <div class="metric-card green">
+            <span class="metric-title">Academic Departments</span>
+            <span class="metric-value" id="totalDepartmentsCount">—</span>
+            <span class="metric-subtext">Registered departments</span>
+          </div>
+
+          <div class="metric-card purple">
+            <span class="metric-title">Senior Class (Year 4)</span>
+            <span class="metric-value" id="seniorStudentsCount">—</span>
+            <span class="metric-subtext">Graduating cohort</span>
+          </div>
+        </div>
+
+        <!-- Analytics Distribution -->
+        <div class="analytics-grid">
+          <!-- Department Distribution -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Students by Department</h2>
+            </div>
+            <div class="stat-bar-group" id="departmentStatsList">
+              <div class="spinner" style="margin: 20px auto;"></div>
+            </div>
+          </div>
+
+          <!-- Year of Study Distribution -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Enrollment by Academic Year</h2>
+            </div>
+            <div class="stat-bar-group" id="yearStatsList">
+              <div class="spinner" style="margin: 20px auto;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Students Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Recently Registered Students</h2>
+            <a href="students.html" class="btn btn-secondary btn-sm">View All Students &rarr;</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                  <th>Registration Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentStudentsTableBody">
+                <tr>
+                  <td colspan="5" style="text-align:center; padding: 24px;">Loading recent activity...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
