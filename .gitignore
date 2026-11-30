@@ -32,12 +32,23 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+__pypackages__/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 
-# Django
+# Django and local database files
 *.log
 local_settings.py
 db.sqlite3
+*.sqlite3
 db.sqlite3-journal
+*.sqlite3-journal
 staticfiles/
 media/
 
